@@ -1,0 +1,66 @@
+.primary-color {
+  color: #2e7d32;
+}
+.secondary-color {
+  color: #ea4235;
+}
+/* for button */
+.btn {
+  width: 200px;
+  height: 30px;
+  border-radius: 5px;
+  border: none;
+}
+.btn-primary {
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+/* for money map logo */
+.login-logo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+}
+.login-logo-text {
+  font-family: "Roboto", sans-serif;
+  font-size: 2em;
+  font-weight: 700;
+}
+.login-logo-text .money {
+  color: #2e7d32;
+}
+.login-logo-text .map {
+  color: #fff;
+}
+
+/* login and signup border animation */
+@keyframes borderMove {
+  0% {
+    border-image: linear-gradient(90deg, #2e7d32, #fff, #2e7d32, #fff) 1;
+  }
+  100% {
+    border-image: linear-gradient(450deg, #2e7d32, #fff, #2e7d32, #fff) 1;
+  }
+}
+
+/* button hover effect for rest */
+button {
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #5cb366;
+}
+
+.error-text {
+  color: #ea4235;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  margin-left: 12px;
+  display: block;
+  font-weight: 500;
+}

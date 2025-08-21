@@ -1,0 +1,82 @@
+.overlay {
+  overlay: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(24, 24, 24, 0.7);
+  backdrop-filter: blur(3px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup {
+  background: #000;
+  border-radius: 14px;
+  padding: 32px 36px 24px 36px;
+  min-width: 500px;
+  max-width: 90vw;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #222;
+  padding-bottom: 8px;
+}
+.popup-header h2 {
+  margin: 0;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+.popup-form label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.popup-form input,
+.popup-form select,
+.popup-form textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: #181818;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 1em;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+.popup-form .row {
+  display: flex;
+  gap: 12px;
+}
+
+.popup-form .row select {
+  max-width: 78px;
+}
+.popup-form textarea {
+  min-height: 60px;
+
+  overflow: hidden;
+}
+.popup-form button {
+  display: block;
+  margin: 24px auto 0 auto;
+  width: 80px;
+}
