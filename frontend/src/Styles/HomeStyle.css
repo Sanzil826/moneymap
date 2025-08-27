@@ -60,7 +60,7 @@ i {
 
 /* for side bar */
 .sidebar {
-  width: 40vw;
+  width: 40vh;
   height: 100vh;
   color: #fff;
   padding: 20px;
@@ -120,12 +120,25 @@ i {
   font-weight: 700;
 }
 /* for navbar a tag on active effect */
-.navbar ul li.current {
-  background: #222;
-  color: #ffd600;
-  border-radius: 8px;
+.navbar ul li {
+  width: 300px;
+  padding: 0; /* Remove vertical padding here */
 }
-.navbar ul li.current a {
+
+.navbar ul a {
+  display: block;
+  width: 95%;
+  padding: 12px; /* Move padding here */
+  text-align: left;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.navbar ul a.current {
+  background: #222;
   color: #ffd600;
 }
 
@@ -137,7 +150,7 @@ i {
   display: grid;
   grid-template-rows: 5% 5% 45% 40%;
   row-gap: 15px;
-  padding: 28px;
+  padding: 10px;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -151,7 +164,9 @@ i {
   color: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-
+.monthly-report {
+  margin-bottom: 18px;
+}
 /* for button effect  */
 .export-section button {
   cursor: pointer;
