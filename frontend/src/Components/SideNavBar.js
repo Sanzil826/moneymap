@@ -79,7 +79,7 @@ function SideNavBar() {
         <ul>
           <li>
             <NavLink
-              to="/dashboard"
+              to="/home"
               className={({ isActive }) => (isActive ? "current" : "")}
               end
             >
@@ -88,7 +88,7 @@ function SideNavBar() {
           </li>
           <li>
             <NavLink
-              to="/dashboard/budget"
+              to="/home/budget"
               className={({ isActive }) => (isActive ? "current" : "")}
             >
               <i className="fa-regular fa-money-bill-1"></i> Budget
@@ -96,7 +96,7 @@ function SideNavBar() {
           </li>
           <li>
             <NavLink
-              to="/dashboard/expense"
+              to="/home/expense"
               className={({ isActive }) => (isActive ? "current" : "")}
             >
               <i className="fa-solid fa-credit-card"></i> Expense
@@ -104,7 +104,7 @@ function SideNavBar() {
           </li>
           <li>
             <NavLink
-              to="/dashboard/category"
+              to="/home/category"
               className={({ isActive }) => (isActive ? "current" : "")}
             >
               <i className="fa-solid fa-list"></i> Category

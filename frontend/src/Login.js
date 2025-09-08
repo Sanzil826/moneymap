@@ -48,8 +48,8 @@ function Login() {
               "Token stored in localStorage:",
               localStorage.getItem("token")
             ); // Debug log
-            // Redirect to dashboard using React Router
-            navigate("/dashboard");
+            // Redirect to home using React Router
+            navigate("/home");
           } else {
             console.error("No token received in response!");
             alert("Login failed: No token received");

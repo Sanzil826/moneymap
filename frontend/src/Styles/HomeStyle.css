@@ -6,7 +6,6 @@
 .dashboard-root {
   display: flex;
   flex-direction: row;
-
   background: #0a0907;
   min-height: 100vh;
   color: #fff;
