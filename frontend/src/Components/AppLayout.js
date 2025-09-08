@@ -3,20 +3,24 @@ import { Outlet, useLocation } from "react-router-dom";
 
 function AppLayout() {
   const location = useLocation();
-  const isBudget = location.pathname.includes("/dashboard/budget");
+  //Previously used ifelse within return but ifelse not supported within jsx.
+  let mainContentClass = "main-content";
+  if (location.pathname === "/home/budget") {
+    mainContentClass = "main-content-budget";
+  } else if (location.pathname === "/home/expense") {
+    mainContentClass = "main-content-expense";
+  } else if (location.pathname === "/home/category") {
+    mainContentClass = "main-content-category";
+  }
 
   return (
+    //Dashboard root used which helps to adjust Navbar and main content using flexbox
+    //if not used then corresponding styling won't work
     <div className="dashboard-root">
       <SideNavBar />
-      {isBudget ? (
-        <div className="main-content-budget">
-          <Outlet />
-        </div>
-      ) : (
-        <div className="main-content">
-          <Outlet />
-        </div>
-      )}
+      <div className={mainContentClass}>
+        <Outlet />
+      </div>
     </div>
   );
 }
