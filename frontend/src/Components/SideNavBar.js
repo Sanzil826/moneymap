@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
 
 import "../Styles/Utility.css";
@@ -57,7 +57,6 @@ function SideNavBar() {
     <div className="sidebar">
       <div className="profile-section">
         <div className="profile-pic">
-          {}
           <span
             style={{
               display: "flex",
