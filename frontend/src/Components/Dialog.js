@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import ReactDOM from "react-dom";
 import "../Styles/Dialog.css";
 
-function Dialog({ isOpen, onClose, title, children }) {
+function Dialog({ isOpen, onClose, title, children, expanded = false }) {
   const dialogRef = useRef();
 
   // Esc key on click to close dialog
@@ -35,7 +35,7 @@ function Dialog({ isOpen, onClose, title, children }) {
       tabIndex={-1}
     >
       <div
-        className="dialog-content"
+        className={`dialog-content${expanded ? " dialog-expanded" : ""}`}
         ref={dialogRef}
         aria-labelledby="dialog-title"
       >

@@ -15,11 +15,12 @@
   border-radius: 12px;
   min-width: 450px;
   max-width: 90vw;
-  min-height: 35vh;
+  min-height: 27.5vh;
   padding: 2rem 2.5rem 1.5rem 2.5rem;
   position: relative;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   font-family: "Roboto", sans-serif;
+  transition: width 0.2s ease, height 0.2s ease, min-height 0.2s ease;
 }
 
 .dialog-close {
@@ -81,6 +82,11 @@
 .dialog-actions-center {
   justify-content: center;
   align-items: center;
+}
+/* for category drop down */
+.dialog-expanded {
+  min-width: 560px;
+  min-height: 45vh;
 }
 
 .dialog-content .btn {
