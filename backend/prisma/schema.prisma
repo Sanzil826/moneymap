@@ -21,6 +21,19 @@ model User {
   password        String   @db.VarChar(60)
   createdAt       DateTime @default(now()) @map("created_at")
   
-
+  categories      Category[] 
   @@map("users")
+}
+
+
+model Category{
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  icon     String?  
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, name])
+  @@map("categories")
 }
