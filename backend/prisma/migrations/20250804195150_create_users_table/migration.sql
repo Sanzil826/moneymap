@@ -1,4 +1,4 @@
--- CreateTable
+-- Users table
 CREATE TABLE `users` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `first_name` VARCHAR(191) NOT NULL,
