@@ -12,6 +12,26 @@ const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 app.use(cors());
 app.use(express.json());
 
+// Icon mapping for category names
+const getIconForCategory = (name) => {
+  const n = String(name || "").toLowerCase();
+  const map = {
+    food: "fa-solid fa-utensils",
+    transport: "fa-solid fa-bus",
+    transportation: "fa-solid fa-bus",
+    shopping: "fa-solid fa-bag-shopping",
+    entertainment: "fa-solid fa-film",
+    health: "fa-solid fa-heart-pulse",
+    utilities: "fa-solid fa-bolt",
+    education: "fa-solid fa-graduation-cap",
+    travel: "fa-solid fa-plane",
+    miscellaneous: "fa-solid fa-shapes",
+    others: "fa-solid fa-shapes",
+    rent: "fa-solid fa-house",
+  };
+  return map[n] || "fa-solid fa-shapes";
+};
+
 app.post("/signup", async (req, res) => {
   try {
     const { f_name, l_name, email, password } = req.body;
@@ -146,6 +166,79 @@ app.get("/me", verifyToken, (req, res) => {
     firstName: req.user.firstName,
     lastName: req.user.lastName,
   });
+});
+
+// Get categories for current user
+app.get("/categories", verifyToken, async (req, res) => {
+  try {
+    const categories = await prisma.category.findMany({
+      where: { userId: req.user.id },
+      orderBy: { createdAt: "asc" },
+      select: { id: true, name: true, icon: true, createdAt: true },
+    });
+    res.json(categories);
+  } catch (error) {
+    console.error("Get categories error:", error);
+    res.status(500).json({ error: "Error fetching categories" });
+  }
+});
+
+// Create a new category for current user
+app.post("/categories", verifyToken, async (req, res) => {
+  try {
+    const { name } = req.body;
+    if (!name || typeof name !== "string") {
+      return res.status(400).json({ error: "Category name is required" });
+    }
+
+    const currentCount = await prisma.category.count({
+      where: { userId: req.user.id },
+    });
+    if (currentCount >= 10) {
+      return res.status(400).json({ error: "Category limit reached (10)" });
+    }
+
+    const existing = await prisma.category.findFirst({
+      where: { userId: req.user.id, name },
+    });
+    if (existing) {
+      return res.status(409).json({ error: "Category already exists" });
+    }
+
+    const icon = getIconForCategory(name);
+    const created = await prisma.category.create({
+      data: {
+        userId: req.user.id,
+        name,
+        icon,
+      },
+      select: { id: true, name: true, icon: true, createdAt: true },
+    });
+    res.status(201).json(created);
+  } catch (error) {
+    console.error("Create category error:", error);
+    res.status(500).json({ error: "Error creating category" });
+  }
+});
+
+// Delete a category for current user
+app.delete("/categories/:id", verifyToken, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid id" });
+
+    // Ensure it belongs to current user
+    const cat = await prisma.category.findUnique({ where: { id } });
+    if (!cat || cat.userId !== req.user.id) {
+      return res.status(404).json({ error: "Category not found" });
+    }
+
+    await prisma.category.delete({ where: { id } });
+    res.status(204).send();
+  } catch (error) {
+    console.error("Delete category error:", error);
+    res.status(500).json({ error: "Error deleting category" });
+  }
 });
 
 // Get user by ID endpoint
