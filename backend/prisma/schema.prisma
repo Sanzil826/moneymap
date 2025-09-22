@@ -22,6 +22,7 @@ model User {
   createdAt       DateTime @default(now()) @map("created_at")
   
   categories      Category[] 
+  budgets         Budget[]
   @@map("users")
 }
 
@@ -34,6 +35,24 @@ model Category{
   icon     String?  
 
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  budgets Budget[]
   @@unique([userId, name])
   @@map("categories")
+}
+
+model Budget {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  categoryId Int
+  year       Int
+  month      Int      // 1-12
+  amount     Int
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, categoryId, year, month])
+  @@map("budgets")
 }
