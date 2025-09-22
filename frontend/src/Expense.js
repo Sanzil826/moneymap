@@ -6,12 +6,24 @@ import "./Styles/Dialog.css";
 
 function Expense() {
   const [open, setOpen] = useState(false);
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const monthLabel = new Date(year, month - 1, 1).toLocaleString(undefined, {
+    month: "long",
+    year: "numeric",
+  });
   return (
     <div className="main-content-expense">
-      <div className="add-expense-section">
-        <button className="btn btn-primary" onClick={() => setOpen(true)}>
-          <i className="fa-solid fa-plus"></i> Add Expense
-        </button>
+      <div className="add-expense-section top-action-bar">
+        <div>
+          <button className="btn btn-primary" onClick={() => setOpen(true)}>
+            <i className="fa-solid fa-plus"></i> Add Expense
+          </button>
+        </div>
+        <div style={{ color: "#fff", textAlign: "right" }}>
+          <div style={{ fontWeight: "bold", fontSize: 16 }}>{monthLabel}</div>
+        </div>
         <Dialog
           isOpen={open}
           onClose={() => setOpen(false)}

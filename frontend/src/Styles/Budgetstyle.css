@@ -51,3 +51,25 @@
 .main-content-budget h3 {
   border-bottom: #222 2px solid;
 }
+
+/* Budget dialog list: hide scrollbars while keeping scroll */
+.budget-dialog-list {
+  max-height: 300px;
+  overflow: auto;
+  padding-right: 6px;
+  scrollbar-width: none; /* Firefox */
+}
+.budget-dialog-list::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield; /* Firefox */
+}

@@ -64,6 +64,14 @@
   font-size: 1rem;
 }
 
+.dialog-content input:focus,
+.dialog-content select:focus,
+.dialog-content textarea:focus {
+  outline: none;
+  border-color: #fff;
+  box-shadow: 0 0 0 0.9px #fff;
+}
+
 .dialog-content label {
   font-weight: 500;
   margin-bottom: 0.25rem;
@@ -99,4 +107,27 @@
   background: #2e7d32;
   color: #fff;
   transition: background 0.2s;
+}
+
+/* Input prefix group for currency */
+.input-prefix-group {
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.input-prefix-group .input-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  color: #bbb;
+  border-right: 1px solid #444;
+}
+.input-prefix-group input {
+  border: none;
+  background: transparent;
+  padding-left: 0.5rem;
+}
+.input-prefix-group input:focus {
+  outline: none;
 }

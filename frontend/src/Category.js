@@ -5,6 +5,13 @@ import "./Styles/Categorystyle.css";
 import "./Styles/Dialog.css";
 
 function Category() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const monthLabel = new Date(year, month - 1, 1).toLocaleString(undefined, {
+    month: "long",
+    year: "numeric",
+  });
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState("");
   const [dialogExpanded, setDialogExpanded] = useState(false);
@@ -91,17 +98,22 @@ function Category() {
 
   return (
     <div className="main-content-category">
-      <div className="addcategory-section">
-        <button
-          className="btn btn-primary"
-          onClick={() => {
-            setCategory("");
-            setDialogExpanded(false);
-            setOpen(true);
-          }}
-        >
-          <i className="fa-solid fa-plus"></i> Add Category
-        </button>
+      <div className="addcategory-section top-action-bar">
+        <div>
+          <button
+            className="btn btn-primary"
+            onClick={() => {
+              setCategory("");
+              setDialogExpanded(false);
+              setOpen(true);
+            }}
+          >
+            <i className="fa-solid fa-plus"></i> Add Category
+          </button>
+        </div>
+        <div style={{ color: "#fff", textAlign: "right" }}>
+          <div style={{ fontWeight: "bold", fontSize: 16 }}>{monthLabel}</div>
+        </div>
         <Dialog
           isOpen={open}
           onClose={() => {

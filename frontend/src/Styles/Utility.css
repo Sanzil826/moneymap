@@ -64,3 +64,15 @@ button:hover {
   display: block;
   font-weight: 500;
 }
+
+/* Shared top header bar across pages */
+.top-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+.top-action-bar .btn {
+  min-width: 200px;
+}
