@@ -23,6 +23,7 @@ model User {
   
   categories      Category[] 
   budgets         Budget[]
+  expenses        Expense[]
   @@map("users")
 }
 
@@ -36,8 +37,27 @@ model Category{
 
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   budgets Budget[]
+  expenses Expense[]
   @@unique([userId, name])
   @@map("categories")
+}
+
+model Expense {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  categoryId  Int
+  name        String    @db.VarChar(120)
+  amount      Int
+  date        DateTime
+  description String?   @db.VarChar(255)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+  @@index([userId, categoryId, date])
+  @@map("expenses")
 }
 
 model Budget {

@@ -27,11 +27,11 @@ function Budget() {
 
   const token = useMemo(() => localStorage.getItem("token"), []);
 
-  const budgetMap = useMemo(() => {
-    const m = new Map();
-    budgets.forEach((b) => m.set(b.categoryId, b.amount));
-    return m;
-  }, [budgets]);
+  // const budgetMap = useMemo(() => {
+  //   const m = new Map();
+  //   budgets.forEach((b) => m.set(b.categoryId, b.amount));
+  //   return m;
+  // }, [budgets]);
 
   // Load categories once
   useEffect(() => {
@@ -48,9 +48,12 @@ function Budget() {
   useEffect(() => {
     if (!token) return;
     setLoading(true);
-    fetch(`http://localhost:8081/budgets?year=${year}&month=${month}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    fetch(
+      `http://localhost:8081/budgets?year=${year}&month=${month}&spent=true`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    )
       .then((r) => (r.ok ? r.json() : Promise.reject(r)))
       .then((data) => setBudgets(data))
       .catch(() => setError("Failed to load budgets"))
@@ -144,9 +147,12 @@ function Budget() {
         return r.json();
       })
       .then(() =>
-        fetch(`http://localhost:8081/budgets?year=${year}&month=${month}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        })
+        fetch(
+          `http://localhost:8081/budgets?year=${year}&month=${month}&spent=true`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        )
           .then((r) => (r.ok ? r.json() : Promise.reject(r)))
           .then((data) => setBudgets(data))
       )
@@ -256,7 +262,12 @@ function Budget() {
         ) : (
           <div className="category-display-section">
             {categories.map((c) => {
-              const amt = budgetMap.get(c.id) ?? 0;
+              const budgetObj = budgets.find((b) => b.categoryId === c.id);
+              const amt = budgetObj ? budgetObj.amount : 0;
+              const spent = budgetObj ? budgetObj.spent || 0 : 0;
+              const remaining = amt - spent;
+              const percent =
+                amt > 0 ? Math.min(100, Math.round((spent / amt) * 100)) : 0;
               return (
                 <div key={c.id} className="box category-card">
                   <i
@@ -264,7 +275,63 @@ function Budget() {
                     aria-hidden="true"
                   ></i>
                   <h4>{c.name}</h4>
-                  <div style={{ marginTop: 6, color: "#9fe6a0" }}>Rs.{amt}</div>
+                  <div
+                    style={{
+                      marginTop: 6,
+                      color: "#9fe6a0",
+                      fontSize: "0.9rem",
+                    }}
+                  >
+                    Budget: Rs.{amt}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 2,
+                      color: "#ffd600",
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    Spent: Rs.{spent}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 2,
+                      color: remaining === 0 ? "#ff8686" : "#8dc891",
+                      fontSize: "0.75rem",
+                    }}
+                  >
+                    Remaining: Rs.{Math.max(0, remaining)}
+                  </div>
+                  {amt > 0 && (
+                    <div style={{ marginTop: 6, width: "100%" }}>
+                      <div
+                        style={{
+                          height: 6,
+                          borderRadius: 3,
+                          background: "#333",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: percent + "%",
+                            height: "100%",
+                            background: percent >= 80 ? "#ea4235" : "#fff",
+                            transition: "width 0.3s",
+                          }}
+                        ></div>
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 4,
+                          fontSize: "0.65rem",
+                          color: "#ccc",
+                        }}
+                      >
+                        {percent}% used
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

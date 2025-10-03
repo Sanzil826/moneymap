@@ -1,11 +1,26 @@
 const prisma = require("../lib/prisma");
 
-async function listBudgetsByMonth(userId, year, month) {
-  return prisma.budget.findMany({
+async function listBudgetsByMonth(userId, year, month, withSpent = false) {
+  const budgets = await prisma.budget.findMany({
     where: { userId, year, month },
     include: { category: true },
     orderBy: [{ category: { name: "asc" } }],
   });
+  if (!withSpent) return budgets;
+  const start = new Date(year, month - 1, 1);
+  const end = new Date(year, month, 0, 23, 59, 59, 999);
+  // aggregate expenses grouped by categoryId for this month
+  const grouped = await prisma.expense.groupBy({
+    by: ["categoryId"],
+    where: { userId, date: { gte: start, lte: end } },
+    _sum: { amount: true },
+  });
+  const spentMap = new Map();
+  grouped.forEach((g) => spentMap.set(g.categoryId, g._sum.amount || 0));
+  return budgets.map((b) => ({
+    ...b,
+    spent: spentMap.get(b.categoryId) || 0,
+  }));
 }
 
 async function upsertBudget(userId, categoryId, year, month, amount) {

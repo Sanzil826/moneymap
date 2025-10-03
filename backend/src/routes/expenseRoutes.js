@@ -1,0 +1,16 @@
+const express = require("express");
+const { verifyToken } = require("../middleware/auth");
+const {
+  postExpense,
+  getRecent,
+  getSummary,
+} = require("../controllers/expenseController");
+
+const router = express.Router();
+router.use(verifyToken);
+
+router.post("/", postExpense);
+router.get("/recent", getRecent);
+router.get("/summary", getSummary);
+
+module.exports = router;

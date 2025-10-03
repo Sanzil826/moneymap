@@ -34,4 +34,6 @@
 /* for underline below section headers */
 .main-content-expense h3 {
   border-bottom: #222 2px solid;
+  margin: 0 0 6px 0;
+  padding-bottom: 6px;
 }

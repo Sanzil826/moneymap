@@ -1,10 +1,12 @@
+/* Base colors */
 .primary-color {
   color: #2e7d32;
 }
 .secondary-color {
   color: #ea4235;
 }
-/* for button */
+
+/* Buttons */
 .btn {
   width: 200px;
   height: 30px;
@@ -16,7 +18,7 @@
   color: #fff;
 }
 
-/* for money map logo */
+/* Logo */
 .login-logo {
   width: 100%;
   display: flex;
@@ -36,7 +38,7 @@
   color: #fff;
 }
 
-/* login and signup border animation */
+/* Border animation */
 @keyframes borderMove {
   0% {
     border-image: linear-gradient(90deg, #2e7d32, #fff, #2e7d32, #fff) 1;
@@ -46,7 +48,7 @@
   }
 }
 
-/* button hover effect for rest */
+/* Misc */
 button {
   cursor: pointer;
   font-weight: bold;
@@ -55,7 +57,6 @@ button {
 button:hover {
   background: #5cb366;
 }
-
 .error-text {
   color: #ea4235;
   font-size: 0.75rem;
@@ -65,7 +66,7 @@ button:hover {
   font-weight: 500;
 }
 
-/* Shared top header bar across pages */
+/* Top action bar */
 .top-action-bar {
   display: flex;
   align-items: center;

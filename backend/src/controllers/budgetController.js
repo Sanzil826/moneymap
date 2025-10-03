@@ -19,7 +19,8 @@ async function getBudgets(req, res) {
   try {
     const { id: userId } = req.user;
     const { year, month } = parseYearMonth(req);
-    const budgets = await listBudgetsByMonth(userId, year, month);
+    const withSpent = req.query.spent === "true";
+    const budgets = await listBudgetsByMonth(userId, year, month, withSpent);
     res.json(budgets);
   } catch (e) {
     res
