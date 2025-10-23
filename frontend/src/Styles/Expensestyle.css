@@ -4,7 +4,8 @@
   width: 100%;
   background: #222;
   display: grid;
-  grid-template-rows: 5% 93%;
+  /* let the header size itself and give the rest of the page to content */
+  grid-template-rows: auto 1fr;
   row-gap: 15px;
   padding: 10px;
   box-sizing: border-box;
@@ -19,6 +20,11 @@
   color: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  /* allow this container to shrink in the grid and let its children manage scrolling */
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* for button effect  */

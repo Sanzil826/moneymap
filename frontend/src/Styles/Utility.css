@@ -77,3 +77,106 @@ button:hover {
 .top-action-bar .btn {
   min-width: 200px;
 }
+/* Recent table styling */
+
+/* ...existing code... */
+
+/* recent table - fill available vertical space and hide native scrollbars */
+.recent-table-unit {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* occupy parent's available height */
+  min-height: 0; /* allow flex child to shrink/scroll inside parent */
+  box-sizing: border-box;
+}
+
+/* table layout & header */
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.recent-table thead {
+  flex: 0 0 auto;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #0f0f0f; /* keep header color */
+}
+.recent-table thead tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* body: scrollable area that fills remaining space */
+.recent-table tbody {
+  display: block;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* make rows render as table rows with fixed layout for alignment */
+.recent-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* cells styling */
+.recent-table th,
+.recent-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* hide scrollbars (WebKit, Firefox, IE/Edge) */
+.recent-table tbody::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.recent-table tbody {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* optional: ensure description cell wraps */
+.recent-table .desc-cell {
+  word-break: break-word;
+  white-space: normal;
+}
+
+.table-area-box-home {
+  height: 300px;
+  max-height: 80vh;
+  overflow: hidden; /* keep outer box clean; inner tbody still scrolls */
+  display: flex;
+  flex-direction: column;
+}
+
+.table-area-box-home .recent-table-unit {
+  height: 100%;
+  min-height: 0; /* allow inner scrolling */
+}
+
+.table-area-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-area-box .recent-table-unit {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
