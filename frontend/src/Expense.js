@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import RecentExpensesTable from "./Components/RecentExpenseTable";
 import Dialog from "./Components/Dialog.js";
 import "./Styles/Utility.css";
 import "./Styles/Expensestyle.css";
@@ -283,6 +284,9 @@ function Expense() {
       </div>
       <div className="recent-expense">
         <h3>Recent Expense</h3>
+        <div className="table-area-box">
+          <RecentExpensesTable token={token} limit={20} />
+        </div>
       </div>
     </div>
   );

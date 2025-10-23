@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-
+import RecentExpensesTable from "./Components/RecentExpenseTable";
 import "./Styles/Utility.css";
 import "./Styles/HomeStyle.css";
 
@@ -196,7 +196,7 @@ function Home() {
                     height: "100%",
                     background: barPercent >= 80 ? "#ea4235" : "#fff",
                     transition: "width 0.4s",
-                    borderRadius: barPercent >= 100 ? 10 : "10px 0 0 10px",
+                    borderRadius: barPercent >= 80 ? 10 : "10px 0 0 10px",
                   }}
                 />
                 <div
@@ -231,6 +231,9 @@ function Home() {
       </div>
       <div className="recent-transactions">
         <h3>Recent Transactions</h3>
+        <div className="table-area-box-home">
+          <RecentExpensesTable token={token} limit={20} />
+        </div>
       </div>
       <div className="monthly-report">
         <h3>Monthly report</h3>
