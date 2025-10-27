@@ -83,4 +83,19 @@ async function monthlyTotalsByCategory(userId, year, month) {
   }));
 }
 
-module.exports = { createExpense, listRecent, monthlyTotalsByCategory };
+async function listByMonth(userId, year, month) {
+  const start = new Date(year, month - 1, 1);
+  const end = new Date(year, month, 0, 23, 59, 59, 999);
+  return prisma.expense.findMany({
+    where: { userId, date: { gte: start, lte: end } },
+    orderBy: { date: "desc" },
+    include: { category: true },
+  });
+}
+
+module.exports = {
+  createExpense,
+  listRecent,
+  monthlyTotalsByCategory,
+  listByMonth,
+};

@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
-import RecentExpensesTable from "./Components/RecentExpenseTable";
+import RecentExpensesTable from "./Components/RecentExpenseTable"; // Corrected import
+import ExpenseCharts from "./Components/ExpenseCharts";
+import exportMonthlyReport from "./utils/exportPdf";
 import "./Styles/Utility.css";
 import "./Styles/HomeStyle.css";
 
@@ -93,11 +95,20 @@ function Home() {
     return () => window.removeEventListener("expense:added", handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
+  async function handleExport() {
+    try {
+      await exportMonthlyReport(year, month, token);
+    } catch (e) {
+      console.error(e);
+      alert("Export failed: " + (e.message || e));
+    }
+  }
+
   return (
     <div className="main-content">
       <div className="export-section top-action-bar">
         <div>
-          <button className="btn btn-primary">
+          <button className="btn btn-primary" onClick={handleExport}>
             <i className="fa-solid fa-file-export"></i>
             <span>Export PDF</span>
           </button>
@@ -237,6 +248,7 @@ function Home() {
       </div>
       <div className="monthly-report">
         <h3>Monthly report</h3>
+        <ExpenseCharts year={year} month={month} token={token} />
       </div>
     </div>
   );
