@@ -12,7 +12,7 @@ MoneyMap is a simple and user-friendly expense tracking system that helps users 
 - Budget tracking
 - Financial insights dashboard
 - Export data (CSV/PDF)
-- emial alerts for budget limits
+- email alerts for budget limits
 
 ---
 
